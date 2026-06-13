@@ -1,0 +1,1500 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    background-color: #000;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* ФИКС ЗА АНИМАЦИЈАТА */
+.hero-title, .hero-subtitle, .btn-primary {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* ========================= NAVBAR ========================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 22px 60px;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.35s ease;
+    will-change: transform, background, backdrop-filter;
+}
+
+.navbar.scrolled {
+    background: rgba(4, 26, 0, 0.88);
+    border-bottom: 1px solid rgba(46,204,113,0.3);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 42px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+    position: relative;
+    transition: opacity 0.3s ease;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0%;
+    height: 2px;
+    background: #2ecc71;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-auth {
+    position: absolute;
+    right: 60px;
+}
+
+.btn-outline {
+    text-decoration: none;
+    color: #fff;
+    border: 2px solid white;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover { background: #2ecc71; color: #000; border-color: #2ecc71; }
+
+/* ========================= HERO ========================= */
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-image: url('./sliki/forgehero.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    line-height: 1.5;
+}
+
+.btn-primary {
+    text-decoration: none;
+    background-color: #2ecc71;
+    color: #fff;
+    padding: 15px 40px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(46,204,113,0.3);
+}
+
+/* ========================= INFO SECTION ========================= */
+.info-section { background: #fff; padding: 140px 0; }
+.container { max-width: 1350px; margin: 0 auto; padding: 0 60px; }
+.main-title { font-size: 64px; line-height: 1; font-weight: 800; color: white; max-width: 650px; margin-bottom: 90px; }
+.grid-layout { display: grid; grid-template-columns: 1.2fr 0.9fr 0.8fr; gap: 70px; align-items: start; }
+.video-block .image-wrapper { position: relative; height: 650px; overflow: hidden; border-radius: 12px; }
+.video-block img { width: 100%; height: 100%; object-fit: cover; }
+.play-overlay { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; }
+.play-circle { width: 80px; height: 80px; border: 3px solid rgba(255,255,255,0.8); border-radius: 50%; background: rgba(255,255,255,0.1); position: relative; }
+.play-circle::after { content: ''; position: absolute; top: 50%; left: 55%; transform: translate(-50%, -50%); border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #fff; }
+.video-ui { position: absolute; bottom: 30px; width: 100%; padding: 0 30px; }
+.progress-container { height: 5px; background: rgba(255,255,255,0.4); width: 100%; margin-bottom: 15px; }
+.progress-bar { height: 100%; width: 45%; background: #2ecc71; }
+.ui-controls { color: white; text-align: center; font-size: 20px; font-weight: 700; letter-spacing: 15px; }
+.text-block { padding-top: 30px; }
+.intro-text { font-size: 24px; line-height: 1.5; color: #444; margin-bottom: 35px; }
+.desc-text { font-size: 18px; line-height: 1.7; color: #777; margin-bottom: 50px; }
+.btn-green { display: inline-block; background: #1b5e3a; color: white; padding: 14px 35px; text-decoration: none; border-radius: 5px; font-weight: 700; transition: all 0.3s ease; }
+.btn-green:hover { background: #2ecc71; }
+.side-block img { width: 100%; height: 650px; object-fit: cover; border-radius: 12px; }
+.social-proof { margin-top: 90px; display: flex; justify-content: space-between; align-items: center; }
+.social-proof p { font-size: 32px; font-weight: 800; color: #444; }
+.green-text { color: #2ecc71; }
+.avatars { display: flex; }
+.avatars img { width: 65px; height: 65px; border-radius: 50%; margin-left: -15px; border: 4px solid white; }
+
+/* ========================= РАБОТНИ ПРОСТОРИ ========================= */
+.workspace-section { background: #fff; padding: 0 0 140px 0; color: #333; }
+.workspace-main-title { font-size: 48px; font-weight: 800; color: #666; margin-bottom: 40px; line-height: 1.2; text-align: center; }
+.workspace-tabs-container { display: flex; justify-content: center; width: 100%; margin-bottom: 40px; }
+.workspace-tabs { display: flex; justify-content: center; border: 1px solid #ccc; border-radius: 50px; padding: 5px; background: #fff; }
+.tab-btn { background: transparent; border: none; padding: 12px 30px; font-size: 18px; font-weight: 700; color: #777; border-radius: 40px; cursor: pointer; transition: all 0.3s ease; }
+.tab-btn.active { background: #1b5e3a; color: #fff; }
+.tab-btn:hover:not(.active) { color: #1b5e3a; }
+
+.workspace-board { background: #eafff0; border-radius: 30px; padding: 60px; }
+.workspace-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.ws-card { display: flex; flex-direction: column; gap: 20px; }
+
+.ws-img-wrapper { position: relative; height: 380px; border-radius: 5px; overflow: hidden; background: #000; }
+.ws-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease; }
+.ws-hover-effect::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.8)); opacity: 0; transition: opacity 0.4s ease; z-index: 1; }
+.ws-hover-content { position: absolute; top: 60%; left: 50%; transform: translate(-50%, -50%); width: 100%; text-align: center; color: white; z-index: 2; opacity: 0; transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1); }
+.ws-hover-content h3 { font-size: 26px; font-weight: 800; margin-bottom: 5px; letter-spacing: 1px; }
+.ws-hover-content .ws-price { font-size: 32px; font-weight: 800; color: #2ecc71; }
+
+.ws-hover-effect:hover img { transform: scale(1.1); opacity: 0.7; }
+.ws-hover-effect:hover::after { opacity: 1; }
+.ws-hover-effect:hover .ws-hover-content { opacity: 1; top: 50%; }
+
+.ws-content h4 { font-size: 20px; font-weight: 800; color: #555; margin-bottom: 15px; }
+.ws-content p { font-size: 15px; line-height: 1.6; color: #777; margin-bottom: 25px; min-height: 80px; }
+.ws-buttons { display: flex; gap: 10px; align-items: center; }
+
+.btn-ws-primary { text-decoration: none; background: #2ecc71; color: white; padding: 10px 20px; border-radius: 30px; font-weight: 700; font-size: 14px; transition: all 0.3s ease; border: 2px solid #2ecc71; }
+.btn-ws-primary:hover { background: #1b5e3a; border-color: #1b5e3a; }
+.btn-ws-secondary { text-decoration: none; background: transparent; color: #555; padding: 10px 20px; border-radius: 30px; font-weight: 700; font-size: 14px; border: 1px solid #aaa; transition: all 0.3s ease; }
+.btn-ws-secondary:hover { border-color: #2ecc71; color: #2ecc71; }
+
+/* ========================= PRICING SECTION ========================= */
+.pricing-section { position: relative; width: 100%; min-height: 110vh; background: #fff; overflow: hidden; display: flex; align-items: center; }
+.green-block-full { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 0; height: 520px; background: #1b5e3a; z-index: 1; border-radius: 0 20px 20px 0; }
+.pricing-content { position: relative; z-index: 3; width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 60px; display: flex; justify-content: space-between; align-items: center; }
+.pricing-text { max-width: 450px; color: white; opacity: 0; transform: translateY(60px); }
+.pricing-text p { font-size: 24px; line-height: 1.7; margin-bottom: 40px; }
+.image-stack { position: relative; width: 600px; height: 700px; }
+.img-wrapper { position: absolute; overflow: hidden; border-radius: 20px; opacity: 0; }
+.img-back { width: 420px; height: 520px; left: 0; top: 100px; z-index: 1; }
+.img-front { width: 340px; height: 620px; right: 0; top: 0; z-index: 2; }
+.img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 1024px) {
+    .hero-title { font-size: 3rem; }
+    .grid-layout { grid-template-columns: 1fr; }
+    .side-block { display: none; }
+    .pricing-content { flex-direction: column; gap: 80px; }
+    .image-stack { width: 100%; height: 600px; }
+    .main-title { font-size: 42px; }
+    .social-proof { flex-direction: column; gap: 30px; }
+    .workspace-grid { grid-template-columns: 1fr; }
+    .workspace-tabs { flex-wrap: wrap; border-radius: 15px; }
+}
+
+/* ==========================================================
+   НОВА СЕКЦИЈА: ЗОШТО ДА НЕ ОДБЕРЕТЕ НАС 
+========================================================== */
+.why-us-container {
+    position: relative;
+    background-color: #000;
+    overflow: hidden;
+}
+
+.wu-bg-slider {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+}
+
+.wu-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+.wu-bg.active { opacity: 1; }
+
+.wu-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5); /* Темна фолија */
+    z-index: 2;
+}
+
+.wu-sticky-content {
+    position: relative;
+    z-index: 3;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.wu-header {
+    width: 100%;
+    text-align: right;
+    padding-top: 20px;
+    margin-bottom: 40px;
+}
+
+.wu-title {
+    color: #fff;
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.wu-cards-wrapper {
+    width: 100%;
+    overflow: visible;
+}
+
+.wu-cards-track {
+    display: flex;
+    gap: 40px;
+    padding: 20px 10vw; /* Маргина од лево за првата картичка */
+    width: max-content;
+    will-change: transform;
+}
+
+.wu-card {
+    background: #fff;
+    color: #333;
+    width: 320px;
+    border-radius: 12px;
+    padding: 40px 30px;
+    box-shadow: 0 0 30px rgba(46, 204, 113, 0.15); /* Зелениот сјај */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wu-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 45px rgba(46, 204, 113, 0.4);
+}
+
+.wu-card-icon {
+    width: 65px;
+    height: 65px;
+    background: #f0fdf4;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    color: #2ecc71;
+}
+
+.wu-card-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.wu-card h3 {
+    font-size: 22px;
+    color: #1b5e3a;
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.wu-divider {
+    width: 50px;
+    height: 3px;
+    background: #2ecc71;
+    margin-bottom: 20px;
+    border-radius: 2px;
+}
+
+.wu-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #666;
+}
+
+.wu-progress-wrapper {
+    position: absolute;
+    bottom: 50px;
+    left: 10vw;
+    width: 80vw;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.wu-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #2ecc71;
+}
+
+@media (max-width: 1024px) {
+    .wu-title { text-align: center; font-size: 36px; }
+    .wu-card { width: 300px; padding: 30px 20px; }
+}
+/* ... претходниот CSS останува ист ... */
+
+/* GALLERY SECTION */
+.gallery-section {
+    padding: 100px 0;
+    background: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.marquee-row {
+    display: flex;
+    width: 100%;
+}
+
+.marquee-content {
+    display: flex;
+    gap: 70px;
+    white-space: nowrap;
+}
+
+.gallery-item {
+    width: 450px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}
+
+/* MODAL STYLES */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-img {
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 40px; /* Исто како на сликата sliki forge.JPG */
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+}
+
+.close-modal {
+    position: absolute;
+    top: 40px;
+    right: 60px;
+    color: #fff;
+    font-size: 60px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.faq-section {
+    position: relative;
+    min-height: 100vh;
+    /* Заменете го URL-то со вашата вистинска позадинска слика */
+    /* background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+.faq-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 25, 20, 0.7); /* Темно зеленкаст overlay */
+    z-index: 1;
+}
+
+.faq-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    max-width: 1400px;
+    width: 100%;
+    gap: 60px;
+}
+
+/* Лева Колона */
+.faq-left {
+    flex: 1;
+    max-width: 450px;
+    color: white;
+}
+
+.main-title {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.highlight {
+    color: white; /* Зелената боја од дизајнот */
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #e0e0e0;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+button {
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: #2ecc71;
+    color: white;
+    border: 2px solid #2ecc71;
+}
+
+.btn-primary:hover {
+    background: #27ae60;
+    border-color: #27ae60;
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid #2ecc71;
+}
+
+.btn-outline:hover {
+    background: rgba(46, 204, 113, 0.1);
+}
+
+.location-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+/* Медија елементи (мапа и видео) */
+.media-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 350px;
+}
+
+.map-container img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.video-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    border: 2px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.play-button:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.play-button svg {
+    width: 24px;
+    height: 24px;
+    stroke: white;
+    margin-left: 4px;
+}
+
+.video-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    color: white;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Десна Колона - Стаклен Панел (Glassmorphism) */
+.faq-right {
+    flex: 1.5;
+}
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.1); /* Полупроѕирна бела */
+    backdrop-filter: blur(16px); /* Заматување на позадината */
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: 40px;
+    height: 100%;
+}
+
+.panel-title {
+    color: white;
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+/* Акордион */
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.accordion-item {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: background 0.3s ease;
+}
+
+.accordion-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.accordion-header {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+.icon {
+    font-size: 1.5rem;
+    font-weight: 400;
+    transition: transform 0.3s ease;
+}
+
+/* Анимација на одговорот користејќи CSS Grid */
+.accordion-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease-out;
+}
+
+.accordion-inner {
+    overflow: hidden;
+    color: #dcdcdc;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    padding: 0 25px;
+    opacity: 0;
+    transition: opacity 0.3s ease-out, padding 0.3s ease-out;
+}
+
+/* Активна состојба (Отворено прашање) */
+.accordion-item.active {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.accordion-item.active .accordion-content {
+    grid-template-rows: 1fr;
+}
+
+.accordion-item.active .accordion-inner {
+    padding: 0 25px 20px 25px;
+    opacity: 1;
+}
+
+.accordion-item.active .icon {
+    transform: rotate(45deg); /* Го претвора + во x */
+}
+
+/* Респонзивност */
+@media (max-width: 992px) {
+    .faq-container {
+        flex-direction: column;
+    }
+    
+    .faq-left {
+        max-width: 100%;
+        text-align: center;
+    }
+    
+    .action-buttons {
+        justify-content: center;
+    }
+    
+    .media-stack {
+        margin: 0 auto;
+    }
+}
+.event-space-section {
+    background: #fff;
+    padding: 140px 0;
+    overflow: hidden;
+}
+
+.event-container {
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 0 60px;
+}
+
+.event-header {
+    margin-bottom: 70px;
+    transform: translateY(80px);
+    opacity: 0;
+}
+
+.event-header h2 {
+    font-size: 52px;
+    color: #2d2d2d;
+    font-weight: 800;
+    margin-bottom: 30px;
+    line-height: 1.1;
+    max-width: 800px;
+}
+
+.event-header p {
+    font-size: 22px;
+    color: #555;
+    line-height: 1.6;
+    max-width: 700px;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 100px;
+    align-items: center;
+}
+
+.event-left {
+    transform: translateX(-100px);
+    opacity: 0;
+}
+
+.event-left p {
+    color: #666;
+    font-size: 22px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    max-width: 420px;
+}
+
+.event-btn {
+    display: inline-block;
+    margin-top: 10px;
+    background: #2ecc71;
+    color: white;
+    text-decoration: none;
+    padding: 16px 34px;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.event-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(46,204,113,0.3);
+}
+
+.event-nav {
+    display: flex;
+    gap: 15px;
+    margin-top: 80px;
+}
+
+.event-nav button {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: #f1f1f1;
+    color: #888;
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.event-nav button:hover {
+    background: #2ecc71;
+    color: white;
+}
+
+.event-right {
+    position: relative;
+    transform: translateX(120px);
+    opacity: 0;
+}
+
+.event-image-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.event-image-wrapper img {
+    width: 100%;
+    height: 620px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.event-card {
+    position: absolute;
+    left: -70px;
+    bottom: -50px;
+    background: white;
+    padding: 35px;
+    width: 320px;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+    border: 2px solid rgba(46,204,113,0.15);
+}
+
+.event-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    box-shadow: 0 0 35px rgba(46,204,113,0.45);
+    z-index: -1;
+}
+
+.event-card h4 {
+    color: #555;
+    font-size: 24px;
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+.event-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.event-card li {
+    color: #666;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+@media (max-width: 1024px) {
+
+    .event-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    .event-header h2 {
+        font-size: 40px;
+    }
+
+    .event-header p,
+    .event-left p {
+        font-size: 18px;
+    }
+
+    .event-card {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -70px;
+        width: 90%;
+    }
+
+    .event-image-wrapper img {
+        height: 500px;
+        top: 50px;
+    }
+}
+:root {
+            --fh-text-dark: #4a4a4a;
+            --fh-text-gray: #6b6b6b;
+            --fh-green: #2bce75; /* Бојата од сликата */
+            --fh-bg-color: #ffffff;
+        }
+
+        .fh-about-section {
+            background-color: var(--fh-bg-color);
+            padding: 100px 20px;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden; /* Спречува хоризонтален скрол од анимациите */
+        }
+
+        .fh-container {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .fh-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .fh-row:last-child {
+            margin-bottom: 0;
+        }
+
+        /* За вториот ред да биде обратен (текст лево, слика десно) */
+        .fh-row-reverse {
+            flex-direction: row-reverse;
+        }
+
+        .fh-col {
+            flex: 1;
+            width: 50%;
+        }
+
+        /* --- Текстуален дел --- */
+        .fh-main-title {
+            font-size: 2.8rem;
+            color: var(--fh-text-dark);
+            margin-top: 0;
+            margin-bottom: 40px;
+            font-weight: 800;
+        }
+
+        .fh-subtitle {
+            font-size: 1.5rem;
+            color: var(--fh-green);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .fh-text-content p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--fh-text-gray);
+            margin-bottom: 0;
+        }
+
+        /* --- Слики колаж --- */
+        .fh-image-collage {
+            position: relative;
+            width: 100%;
+            min-height: 450px;
+        }
+
+        .fh-img {
+            position: absolute;
+            object-fit: cover;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            transition: transform 0.4s ease;
+        }
+
+        .fh-img:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Колаж 1 (Горе) */
+        .fh-collage-1 .fh-img-top {
+            width: 65%;
+            height: 300px;
+            top: 0;
+            right: 0;
+            z-index: 1;
+        }
+        .fh-collage-1 .fh-img-bottom {
+            width: 70%;
+            height: 280px;
+            bottom: 0;
+            left: 0;
+            z-index: 2;
+            border: 8px solid white; /* За ефект на преклопување */
+        }
+
+        /* Колаж 2 (Доле) */
+        .fh-collage-2 .fh-img-top {
+            width: 70%;
+            height: 280px;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        .fh-collage-2 .fh-img-bottom {
+            width: 65%;
+            height: 260px;
+            bottom: 0;
+            right: 0;
+            z-index: 2;
+            border: 8px solid white;
+        }
+
+        /* --- Анимации (Почетна состојба) --- */
+        .fh-animate-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fh-animate-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fh-animate-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        /* Класа која се додава преку JS кога елементот е видлив */
+        .fh-visible {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        /* Однос на задоцнување за поубав ефект */
+        .fh-delay-1 { transition-delay: 0.1s; }
+        .fh-delay-2 { transition-delay: 0.3s; }
+
+        /* --- Респонзивност (Мобилен уред) --- */
+        @media (max-width: 992px) {
+            .fh-row, .fh-row-reverse {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .fh-col {
+                width: 100%;
+            }
+            .fh-image-collage {
+                min-height: 400px;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            .fh-main-title {
+                text-align: center;
+            }
+        }
+        :root {
+            --fh-footer-bg: #1a5632;       /* Темно зелена од сликата */
+            --fh-footer-btn: #2bce75;      /* Светло зелена за копчето */
+            --fh-footer-input: #d1d1d1;    /* Сива за инпут */
+            --fh-footer-white: #ffffff;
+            --fh-footer-text-soft: #e0e0e0;
+        }
+
+        .fh-footer {
+            background-color: var(--fh-footer-bg);
+            color: var(--fh-footer-white);
+            padding: 70px 0 40px 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .fh-footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            /* 5 колони како на сликата */
+            grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* --- Прва колона (Brand & Newsletter) --- */
+        .fh-footer-brand h2 {
+            font-size: 28px;
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        .fh-footer-brand span {
+            font-size: 14px;
+            font-weight: 400;
+            margin-left: 10px;
+            color: var(--fh-footer-text-soft);
+        }
+
+        .fh-footer-newsletter {
+            margin-top: 35px;
+            display: flex;
+            max-width: 280px;
+            height: 45px;
+        }
+
+        .fh-footer-newsletter input {
+            flex: 1;
+            border: none;
+            padding: 0 15px;
+            background-color: var(--fh-footer-input);
+            font-size: 15px;
+            outline: none;
+            border-radius: 2px 0 0 2px;
+        }
+
+        .fh-footer-newsletter button {
+            background-color: var(--fh-footer-btn);
+            border: none;
+            width: 50px;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            border-radius: 0 2px 2px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fh-footer-newsletter button:hover {
+            background-color: #24b363;
+        }
+
+        .fh-footer-socials {
+            margin-top: 60px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .fh-footer-socials a {
+            font-size: 24px;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .fh-footer-socials a:hover {
+            transform: scale(1.2);
+        }
+
+        /* Стилизирање на специфичните икони според сликата */
+        .fh-social-ig { color: #E1306C !important; } /* Instagram gradient feel */
+        .fh-social-tw { color: #1DA1F2 !important; } /* Twitter Blue */
+        .fh-social-tk { color: #ffffff !important; background: #000; border-radius: 50%; padding: 2px; width: 22px; height: 22px; display: flex !important; align-items: center; justify-content: center; font-size: 14px !important;}
+
+        /* --- Листи со линкови (Колони 2, 3, 4, 5) --- */
+        .fh-footer-column h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            margin-top: 0;
+        }
+
+        .fh-footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .fh-footer-column ul li {
+            margin-bottom: 15px;
+        }
+
+        .fh-footer-column ul li a {
+            color: var(--fh-footer-text-soft);
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .fh-footer-column ul li a:hover {
+            color: var(--fh-footer-btn);
+            text-decoration: underline;
+        }
+
+        /* --- Респонзивност --- */
+        @media (max-width: 992px) {
+            .fh-footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            .fh-footer-brand {
+                grid-column: span 2;
+                text-align: center;
+            }
+            .fh-footer-newsletter {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .fh-footer-socials {
+                justify-content: center;
+                margin-top: 30px;
+                margin-bottom: 40px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .fh-footer-container {
+                grid-template-columns: 1fr;
+            }
+            .fh-footer-brand {
+                grid-column: span 1;
+            }
+            .fh-footer-column {
+                text-align: center;
+            }
+        }
+        /* ========================= BURGER MENU ========================= */
+.burger {
+    display: none;
+    cursor: pointer;
+    z-index: 2000;
+    position: absolute;
+    right: 30px;
+}
+
+.burger .line {
+    width: 30px;
+    height: 3px;
+    background: #fff;
+    margin: 6px 0;
+    transition: 0.4s;
+    display: block;
+    border-radius: 2px;
+}
+
+.mobile-auth {
+    display: none;
+}
+
+/* Мобилна и таблет верзија (до 1024px) */
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 20px 30px;
+    }
+    
+    .burger {
+        display: block;
+    }
+
+    .desktop-auth {
+        display: none; /* Се крие десктоп копчето */
+    }
+
+    .mobile-auth {
+        display: block;
+        margin-top: 20px;
+    }
+
+    /* Целосно мени (до крај на страна - 100vh) */
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Скриено надвор од екранот */
+        width: 100vw;
+        height: 100vh;
+        background: rgba(4, 26, 0, 0.98); /* Темно зелена позадина */
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.5s cubic-bezier(0.77, 0.2, 0.05, 1);
+        z-index: 1500;
+        margin: 0;
+        padding: 0;
+        gap: 40px;
+    }
+
+    .nav-links.nav-active {
+        right: 0; /* Се појавува */
+    }
+
+    .nav-links a {
+        font-size: 24px;
+    }
+
+    /* Бургер анимација во 'X' */
+    .burger.toggle .line:nth-child(1) {
+        transform: rotate(-45deg) translate(-6px, 6px);
+    }
+    .burger.toggle .line:nth-child(2) {
+        opacity: 0;
+    }
+    .burger.toggle .line:nth-child(3) {
+        transform: rotate(45deg) translate(-6px, -6px);
+    }
+
+    /* Кога е отворено менито да не се скрола позадината */
+    body.menu-open {
+        overflow: hidden;
+    }
+}
+
+/* ==========================================================
+   УНИВЕРЗАЛНА РЕСПОНЗИВНА ВЕРЗИЈА (ТЕЛЕФОНИ И ТАБЛЕТИ ДО 1024px)
+   Десктоп стиловите и Бургер менито остануваат непроменети!
+========================================================== */
+@media (max-width: 1024px) {
+    /* Општи подесувања за контејнери и празен простор */
+    .info-section, .workspace-section, .pricing-section, 
+    .event-space-section, .fh-about-section, .gallery-section {
+        padding: 60px 0 !important;
+        min-height: auto !important;
+    }
+    .container, .event-container, .fh-container {
+        padding: 0 20px !important;
+    }
+
+    /* Типографија (наслови) */
+    .hero-title { font-size: 2.5rem !important; }
+    .hero-subtitle { font-size: 1.2rem !important; }
+    .main-title, .workspace-main-title, .event-header h2, .fh-main-title, .wu-title, .location-title {
+        font-size: 32px !important;
+        text-align: center !important;
+        margin-bottom: 30px !important;
+        line-height: 1.3 !important;
+    }
+    .subtitle, .intro-text { text-align: center !important; }
+
+    /* Редовите и мрежите се претвораат во 1 колона */
+    .grid-layout, .workspace-grid, .event-grid, .fh-footer-container {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+    }
+    .fh-row, .fh-row-reverse {
+        flex-direction: column !important;
+        gap: 40px !important;
+    }
+    .fh-col { width: 100% !important; }
+
+    /* Скривање на споредни елементи за повеќе простор */
+    .side-block { display: none !important; }
+
+    /* Info Section */
+    .video-block .image-wrapper { height: 350px !important; }
+    .social-proof { flex-direction: column !important; text-align: center !important; gap: 20px !important; margin-top: 50px !important; }
+
+    /* Pricing Section */
+    .pricing-content { flex-direction: column !important; gap: 50px !important; text-align: center !important; }
+    .image-stack { width: 100% !important; height: 450px !important; }
+    .img-back { width: 85% !important; height: 350px !important; left: 0 !important; top: 50px !important; }
+    .img-front { width: 75% !important; height: 400px !important; right: 0 !important; top: 0 !important; }
+
+    /* Workspace Section */
+    .workspace-tabs { flex-direction: column !important; background: transparent !important; border: none !important; gap: 10px !important; }
+    .tab-btn { width: 100% !important; background: #f4f4f4 !important; border-radius: 10px !important; }
+    .tab-btn.active { background: #1b5e3a !important; }
+    .workspace-board { padding: 30px 20px !important; }
+
+    /* Event Section */
+    .event-left, .event-right { transform: none !important; text-align: center !important; }
+    .event-left p { margin: 0 auto 20px !important; }
+    .event-nav { justify-content: center !important; margin-top: 40px !important; }
+    .event-image-wrapper img { height: 400px !important; }
+    .event-card { 
+        position: relative !important; 
+        left: 0 !important; 
+        bottom: 0 !important; 
+        width: 100% !important; 
+        margin-top: -30px !important;
+        padding: 25px !important;
+    }
+
+    /* About Section */
+    .fh-image-collage { min-height: 350px !important; max-width: 100% !important; }
+    .fh-collage-1 .fh-img-top, .fh-collage-2 .fh-img-top { width: 80% !important; height: 250px !important; }
+    .fh-collage-1 .fh-img-bottom, .fh-collage-2 .fh-img-bottom { width: 80% !important; height: 250px !important; }
+    .fh-text-content { text-align: center !important; }
+
+    /* FAQ Section */
+    .faq-container { flex-direction: column !important; gap: 40px !important; }
+    .faq-left { max-width: 100% !important; }
+    .action-buttons { justify-content: center !important; }
+    .media-stack { margin: 0 auto !important; max-width: 100% !important; }
+    .glass-panel { padding: 25px 15px !important; }
+    .accordion-header { padding: 15px !important; font-size: 1rem !important; }
+
+    /* Why Us */
+    .wu-cards-wrapper { overflow-x: auto !important; padding-bottom: 20px !important; }
+    .wu-cards-track { padding: 20px !important; width: max-content !important; gap: 20px !important; }
+    .wu-card { width: 280px !important; padding: 25px 20px !important; }
+
+    /* Gallery Section */
+    .gallery-item { width: 260px !important; height: 180px !important; }
+
+    /* Footer */
+    .fh-footer-container { text-align: center !important; grid-template-columns: 1fr !important; }
+    .fh-footer-brand { grid-column: span 1 !important; }
+    .fh-footer-newsletter { margin: 20px auto 0 !important; }
+    .fh-footer-socials { justify-content: center !important; margin-bottom: 30px !important; }
+    .fh-footer-column { margin-bottom: 20px !important; }
+}
+
+@media (max-width: 1024px) {
+    /* =======================================================
+       1. СЕКЦИЈА: ПОГЛЕДНИ ГИ ЦЕНИТЕ (Pricing)
+       ======================================================= */
+    .pricing-section {
+        padding: 60px 20px !important;
+        min-height: auto !important;
+    }
+    .green-block-full {
+        display: none !important; /* Го криеме фиксниот зелен блок на мобилен */
+    }
+    .pricing-content {
+        flex-direction: column !important;
+        gap: 30px !important;
+        background: #1b5e3a !important; /* Ја ставаме зелената боја директно на контејнерот */
+        padding: 40px 20px !important;
+        border-radius: 24px !important;
+    }
+    .pricing-text {
+        opacity: 1 !important; /* За да биде секогаш видлив текстот */
+        transform: translateY(0) !important;
+        text-align: center !important;
+        margin: 0 auto !important;
+    }
+    .image-stack {
+        width: 100% !important;
+        height: 380px !important;
+        position: relative !important;
+        margin: 0 auto !important;
+    }
+    .img-back {
+        width: 65% !important;
+        height: 280px !important;
+        left: 0 !important;
+        top: 0 !important;
+    }
+    .img-front {
+        width: 60% !important;
+        height: 320px !important;
+        right: 0 !important;
+        top: 40px !important;
+    }
+
+    /* =======================================================
+       2. СЕКЦИЈА: КАПАЦИТЕТ И ОПРЕМА (Event Card)
+       ======================================================= */
+    .event-image-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        margin-top: 20px !important;
+    }
+    .event-image-wrapper img {
+        width: 100% !important;
+        height: 320px !important;
+        object-fit: cover !important;
+        border-radius: 16px !important;
+    }
+    .event-card {
+        position: relative !important; /* Го вадиме од апсолутна позиција */
+        left: 0 !important;
+        bottom: 0 !important;
+        transform: none !important;
+        width: 90% !important;
+        margin-top: -60px !important; /* Ова го преклопува убаво преку сликата */
+        padding: 25px !important;
+        border-radius: 16px !important;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.15) !important;
+        z-index: 10 !important;
+        background: #fff !important;
+    }
+    .event-card h4 {
+        text-align: center !important;
+        font-size: 22px !important;
+        margin-bottom: 20px !important;
+    }
+    .event-card ul {
+        align-items: flex-start !important; /* Листата останува уредна и читлива */
+        padding-left: 10px !important;
+    }
+}
